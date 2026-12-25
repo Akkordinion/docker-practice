@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Практика Docker + ИИ</title>
+<h1>ABDULLM</h1>
+
+<div style="margin-bottom: 10px;">
+  <input type="text" id="prompt" value="Как восстановить режим сна" style="width: 300px; padding: 5px;">
+  <button id="check" style="padding: 5px 10px;">Поинтересоваться</button>
+</div>
+
+<pre id="result" style="background: #f0f0f0; padding: 10px;">Нажмите кнопку...</pre>
+
+<script>
+  document.getElementById('check').onclick = async () => {
+    const out = document.getElementById('result');
+    const prompt = document.getElementById('prompt').value;
+    
+    out.textContent = 'Загрузка (Абдул думает)...';
+    
+    try {
+      const response = await fetch('/api?prompt=' + encodeURIComponent(prompt));
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      
+      const data = await response.json();
+      
+      out.textContent = "Ваш вопрос: " + data.prompt + "\n\n" +
+                        "Ответ ИИ: " + data.ai_response + "\n\n" +
+                        "Счетчик визитов: " + data.visits;
+    } catch (error) {
+      out.textContent = 'Ошибка: ' + error.message;
+    }
+  };
+</script>
+</html>
